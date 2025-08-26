@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Resume Builder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="title">
+          <div class="logo" aria-hidden="true"></div>
+          <h1>Interactive Resume Builder</h1>
+        </div>
+        <p class="sub">
+          Type into the form and watch your resume build itself in real time.
+          Save as PDF with the Print button.
+        </p>
+        <div class="progress" aria-label="Completion progress">
+          <span id="progressBar"></span>
+        </div>
+        <div class="progress-label">
+          <span>Form completion</span><span id="progressLabel">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- FORM -->
+      <section class="card form-card" aria-labelledby="formHeading">
+        <form id="resumeForm">
+          <h2 id="formHeading" style="margin: 0">Your Details</h2>
+          <div class="divider"></div>
+          <div class="row">
+            <div>
+              <label for="name">Full Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="e.g., Priya Sharma"
+                required
+              />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="phone">Phone Number</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="+91 98765 43210"
+              />
+            </div>
+            <div>
+              <label for="role">Target Role (optional)</label>
+              <input
+                id="role"
+                name="role"
+                type="text"
+                placeholder="e.g., Frontend Developer"
+              />
+            </div>
+          </div>
+
+          <div class="row-1">
+            <div>
+              <label for="summary">Profile Summary</label>
+              <textarea
+                id="summary"
+                name="summary"
+                placeholder="Brief 2–3 sentence overview of your strengths and goals."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <fieldset>
+            <legend>Skills</legend>
+            <div
+              class="flex"
+              id="skillsPool"
+              aria-label="Common skills to pick"
+            ></div>
+            <div class="row" style="margin-top: 10px">
+              <div>
+                <label for="customSkill">Add a custom skill</label>
+                <input
+                  id="customSkill"
+                  type="text"
+                  placeholder="Type a skill and hit Add"
+                />
+              </div>
+              <div style="display: flex; align-items: flex-end; gap: 8px">
+                <button type="button" class="btn" id="addSkillBtn">
+                  Add Skill
+                </button>
+                <button type="button" class="btn ghost" id="clearSkillsBtn">
+                  Clear Skills
+                </button>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Education -->
+          <fieldset>
+            <legend>Education</legend>
+            <div id="eduContainer" class="row-1"></div>
+            <div class="flex">
+              <button type="button" class="btn" id="addEduBtn">
+                + Add Education
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Experience -->
+          <fieldset>
+            <legend>Experience</legend>
+            <div id="expContainer" class="row-1"></div>
+            <div class="flex">
+              <button type="button" class="btn" id="addExpBtn">
+                + Add Experience
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="divider"></div>
+          <div
+            class="controls"
+            style="display: flex; gap: 10px; flex-wrap: wrap"
+          >
+            <button type="button" class="btn primary" id="printBtn">
+              Download PDF (Print)
+            </button>
+            <button type="reset" class="btn ghost" id="resetBtn">
+              Clear Form
+            </button>
+            <button
+              type="button"
+              class="btn warn"
+              id="sampleBtn"
+              title="Fill with sample data for demo"
+            >
+              Fill Sample Data
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PREVIEW -->
+      <section class="card preview" aria-live="polite" aria-atomic="true">
+        <div id="resume" class="resume">
+          <header>
+            <div class="hd">
+              <h2 class="name" id="pvName">Your Name</h2>
+              <div class="contact" id="pvContact">Email • Phone</div>
+            </div>
+          </header>
+
+          <section class="section" id="pvSummarySec">
+            <h3>Profile</h3>
+            <p id="pvSummary" style="margin: 0; color: var(--text)"></p>
+          </section>
+
+          <section class="section" id="pvSkillsSec">
+            <h3>Skills</h3>
+            <div id="pvSkills"></div>
+          </section>
+
+          <section class="section" id="pvEduSec">
+            <h3>Education</h3>
+            <div id="pvEdu"></div>
+          </section>
+
+          <section class="section" id="pvExpSec">
+            <h3>Experience</h3>
+            <div id="pvExp"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
